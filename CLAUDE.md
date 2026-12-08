@@ -54,6 +54,7 @@ npm install && npm run dev
 - `GET /api/dashboard/summary` - All filters
 - `GET /api/demand`, `/api/backlog` - No filters
 - `GET /api/spending/*` - Summary, monthly, categories, transactions
+- `GET /api/reports/quarterly`, `/api/reports/monthly-trends` - All filters (aggregated from filtered orders)
 - `GET /api/restocking-orders` - Submitted restocking orders, newest first (in-memory, reset on restart)
 - `POST /api/restocking-orders` - Body `{budget, items: [{sku, quantity}]}`; server prices from `demand_forecasts.json` and rejects over-budget orders (400)
 - `GET/POST /api/tasks`, `PATCH/DELETE /api/tasks/{id}` - Profile menu tasks (in-memory, reset on restart). Fields use camelCase `dueDate` to match the client; ids are strings (`TASK-0001`) so they never collide with the numeric sample tasks in `useAuth.js`
