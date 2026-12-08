@@ -1,161 +1,82 @@
-# API Tests
+# Tests
 
-Comprehensive test suite for the Factory Inventory Management System backend APIs.
+Tests for the Factory Inventory Management System. There are two suites:
 
-## Test Structure
+- **Backend:** API tests using pytest and FastAPI's TestClient.
+- **Frontend:** checks that use Node's built-in test runner. They test the translation files and the currency formatting, and need no packages installed.
+
+Both run automatically on every pull request and on every push to `main`, through `.github/workflows/tests.yml`.
+
+## Test structure
 
 ```
 tests/
-├── pytest.ini          # Pytest configuration
-├── backend/            # Backend API tests
-│   ├── conftest.py     # Test fixtures and configuration
-│   ├── test_inventory.py      # Inventory endpoint tests (10 tests)
-│   ├── test_orders.py         # Orders endpoint tests (15 tests)
-│   ├── test_dashboard.py      # Dashboard endpoint tests (13 tests)
-│   └── test_misc_endpoints.py # Demand, backlog, spending tests (13 tests)
-└── README.md           # This file
+├── pytest.ini                 # Pytest configuration
+├── backend/
+│   ├── conftest.py            # Test client and fixtures
+│   ├── test_dashboard.py      # Dashboard summary (13 tests)
+│   ├── test_inventory.py      # Inventory (10 tests)
+│   ├── test_misc_endpoints.py # Demand, backlog, spending, root (17 tests)
+│   ├── test_orders.py         # Orders: filters, quarters, lookup by id (25 tests)
+│   ├── test_reports.py        # Quarterly and monthly reports with filters (15 tests)
+│   ├── test_restocking.py     # Restocking orders (12 tests)
+│   └── test_tasks.py          # Profile menu tasks (15 tests)
+├── frontend/
+│   ├── currency.test.mjs      # USD rounding, JPY conversion (5 tests)
+│   └── locales.test.mjs       # en/ja translations in sync, UI keys exist (6 tests)
+└── README.md
 ```
 
-## Running Tests
+## Running the tests
 
-### Run all tests
+### Backend
 ```bash
 cd tests
-uv run pytest -v
+uv run --project ../server pytest
 ```
 
-### Run specific test file
+Run a single file or test:
 ```bash
-cd tests
-uv run pytest backend/test_inventory.py -v
+uv run --project ../server pytest backend/test_orders.py
+uv run --project ../server pytest backend/test_orders.py::TestOrdersEndpoints::test_get_all_orders
 ```
 
-### Run specific test class
+Run with a coverage report (pytest-cov is in the server's dev dependencies):
 ```bash
-cd tests
-uv run pytest backend/test_inventory.py::TestInventoryEndpoints -v
+uv run --project ../server pytest --cov=../server --cov-report=html
 ```
 
-### Run specific test
+### Frontend
+From the repository root:
 ```bash
-cd tests
-uv run pytest backend/test_inventory.py::TestInventoryEndpoints::test_get_all_inventory -v
+node --test tests/frontend/*.test.mjs
 ```
 
-### Run with coverage (requires pytest-cov)
+List the files with the glob rather than passing the folder: Node 22 doesn't search a folder given as an argument.
+
+Or from `client/`:
 ```bash
-cd tests
-uv run pytest --cov=../server --cov-report=html
+npm test
 ```
 
-## Test Coverage
+## What the frontend checks catch
 
-**Total: 51 tests** covering all API endpoints:
+- **Translations out of sync:** a key added to `en.js` but not `ja.js`, or the other way round. It also flags a `{placeholder}` that differs between the two languages, or an empty string.
+- **A typo in a key, or a missing key:** every `t('...')` call in `App.vue`, `views/` and `components/` must point to a real string in both languages.
+- **Keys built from data:** the keys built at runtime, such as `` t(`status.${order.status}`) ``, are checked against the values the data uses.
+- **Currency formatting:** USD amounts round rather than cut off decimals, and JPY converts at the fixed rate.
 
-### Inventory Endpoints (10 tests)
-- ✓ Get all inventory items
-- ✓ Filter by warehouse
-- ✓ Filter by category (including Power Supplies)
-- ✓ Filter by multiple criteria
-- ✓ Get specific item by ID
-- ✓ Handle non-existent items (404)
-- ✓ Validate field structure
-- ✓ Validate data types
+## Adding tests
 
-### Orders Endpoints (15 tests)
-- ✓ Get all orders
-- ✓ Filter by warehouse, category, status
-- ✓ Filter by month and quarter
-- ✓ Multiple filter combinations
-- ✓ Get specific order by ID
-- ✓ Handle non-existent orders (404)
-- ✓ Validate order items structure
-- ✓ Validate status values
-- ✓ Validate date formats
-- ✓ Validate total value calculations
-
-### Dashboard Endpoints (13 tests)
-- ✓ Get dashboard summary
-- ✓ Validate data types and non-negative values
-- ✓ Filter by warehouse, category, status, month
-- ✓ Multiple filter combinations
-- ✓ Validate calculation accuracy:
-  - Pending orders calculation
-  - Low stock items calculation
-  - Total inventory value calculation
-
-### Miscellaneous Endpoints (13 tests)
-- **Demand Forecasts (3 tests)**
-  - ✓ Get demand forecasts
-  - ✓ Validate trend values
-  - ✓ Validate non-negative values
-
-- **Backlog Items (4 tests)**
-  - ✓ Get backlog items
-  - ✓ Validate priority values
-  - ✓ Validate quantity logic
-  - ✓ Validate days delayed
-
-- **Spending Data (4 tests)**
-  - ✓ Get spending summary
-  - ✓ Get monthly spending
-  - ✓ Get category spending
-  - ✓ Get recent transactions
-
-- **Root Endpoint (2 tests)**
-  - ✓ API info endpoint
-  - ✓ Validate response structure
-
-## Test Features
-
-- **FastAPI TestClient**: Uses FastAPI's built-in test client for fast, isolated testing
-- **Fixtures**: Reusable test fixtures in `conftest.py`
-- **Comprehensive Validation**: Tests data structure, types, calculations, and business logic
-- **Filter Testing**: Validates all filter combinations and edge cases
-- **Error Handling**: Tests 404 responses and edge cases
-- **New Features**: Includes tests for Power Supplies category
-
-## Dependencies
-
-Tests require the following packages (automatically installed with `uv sync`):
-- pytest >= 8.0.0
-- pytest-asyncio >= 0.23.0
-- httpx >= 0.27.0
-- pytest-cov >= 4.1.0 (optional, for coverage reports)
-
-## Adding New Tests
-
-1. Create test file in `tests/backend/` following naming convention `test_*.py`
-2. Import `client` fixture from conftest.py
-3. Create test class (optional but recommended for organization)
-4. Write test functions starting with `test_`
-5. Run tests to verify
-
-Example:
-```python
-class TestNewEndpoint:
-    def test_new_feature(self, client):
-        response = client.get("/api/new-endpoint")
-        assert response.status_code == 200
-        data = response.json()
-        assert "expected_field" in data
-```
-
-## CI/CD Integration
-
-To integrate with CI/CD pipelines:
-
-```yaml
-# Example GitHub Actions
-- name: Run API Tests
-  run: |
-    cd tests
-    uv run pytest -v --tb=short
-```
+- **Backend:**
+  - Add `tests/backend/test_<feature>.py`.
+  - Use the `client` fixture from `conftest.py`, inside a `Test<Feature>Endpoints` class.
+  - Follow `.claude/skills/backend-api-test/SKILL.md`.
+- **Frontend:**
+  - Add `tests/frontend/<name>.test.mjs`, using `node:test` and `node:assert/strict`.
+  - Import only plain modules. Anything that imports Vue would need `npm install` first.
 
 ## Notes
 
-- All tests use in-memory mock data (no database required)
-- Tests are independent and can run in any order
-- FastAPI TestClient handles app lifecycle automatically
-- Tests run in ~0.13 seconds
+- **No database:** all backend tests use the in-memory mock data.
+- **Tests that change data:** the tasks and restocking endpoints keep their data in memory. Their tests clear it before and after each test, so the tests run independently and in any order.

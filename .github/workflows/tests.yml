@@ -1,0 +1,45 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Read-only: these jobs only check out the code and run tests. No secrets are used.
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r server/requirements.txt pytest pytest-asyncio httpx
+
+      - name: Run tests
+        working-directory: tests
+        run: pytest -q
+
+  frontend:
+    name: Frontend (node --test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # The checks import only the locale files and utils/currency.js, which have no
+      # dependencies, so no npm install is needed.
+      # The file list comes from the shell glob: Node 22 treats a bare directory argument as a single
+      # module to load (MODULE_NOT_FOUND) rather than a folder to search, unlike newer Node versions.
+      - name: Run tests
+        run: node --test tests/frontend/*.test.mjs
