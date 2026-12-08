@@ -754,7 +754,9 @@ export default {
 
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  /* 200px (not 220px) so all five KPI cards fit one row beside the 240px sidebar at 1440px;
+     at 220px the fifth card wrapped onto a row of its own. */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1rem;
 }
 
@@ -812,9 +814,18 @@ export default {
 
 .charts-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  /* minmax(0, 1fr), not 1fr: a plain 1fr track cannot shrink below its content, so the
+     chart cards pushed the page into horizontal scroll once the sidebar narrowed the content. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
   margin-bottom: 1.5rem;
+}
+
+/* Below 1280px the content area (viewport minus sidebar) is too narrow for two chart cards */
+@media (max-width: 1279px) {
+  .charts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .chart-card.full-width {
@@ -860,11 +871,19 @@ export default {
 /* Order Health Dashboard Styles */
 .order-health-container {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1.5rem;
   align-items: center;
   padding: 1rem;
   min-height: 240px;
+}
+
+/* Phones: the donut and its metrics stack (this must come after the base rule above to win); side by side each column was ~70px wide, which
+   squashed the donut and let the revenue figure overflow the card */
+@media (max-width: 639px) {
+  .order-health-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .order-health-chart {

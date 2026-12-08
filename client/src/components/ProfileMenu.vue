@@ -278,4 +278,20 @@ const handleLogout = () => {
   min-width: 20px;
   text-align: center;
 }
+
+/* Phones: avatar only, for the same reason as LanguageSwitcher; the name stays for screen readers */
+@media (max-width: 639px) {
+  .profile-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .profile-button .chevron {
+    display: none;
+  }
+}
 </style>

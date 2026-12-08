@@ -35,5 +35,13 @@ recent_transactions = load_json_file('transactions.json')
 # Load purchase orders
 purchase_orders = load_json_file('purchase_orders.json')
 
+# Restocking orders submitted from the Restocking tab.
+# Deliberately in-memory only (not backed by a JSON file): orders reset on server restart.
+restocking_orders = []
+
+# Tasks created from the profile menu's Tasks dialog. In-memory only, like restocking_orders.
+# The user's built-in sample tasks live in the frontend (useAuth.js), not here.
+tasks = []
+
 # All data is now loaded from JSON files in the data/ directory
 # This allows for easier maintenance and updates of the sample data

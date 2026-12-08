@@ -16,8 +16,20 @@ const currentCurrency = computed(() => {
   return currentLocale.value === 'ja' ? 'JPY' : 'USD'
 })
 
+// Walks a dotted key ("demand.itemsCount") through one locale's translations
+const lookup = (locale, key) =>
+  key.split('.').reduce((node, k) => (node && typeof node === 'object' ? node[k] : undefined), translations[locale])
+
 export function useI18n() {
   const t = (key, params = {}) => {
+    // Singular forms: English needs "1 item" where Japanese has one form for every count. When
+    // count is 1 and the current locale defines a sibling key ending in "One" (itemsCountOne),
+    // that wins; otherwise the normal key is used, so Japanese needs no extra entries.
+    if (params.count === 1) {
+      const singular = lookup(currentLocale.value, key + 'One')
+      if (typeof singular === 'string') return replacePlaceholders(singular, params)
+    }
+
     const keys = key.split('.')
     let value = translations[currentLocale.value]
 

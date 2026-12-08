@@ -519,6 +519,7 @@ export default {
 
 .chart-legend {
   display: flex;
+  flex-wrap: wrap; /* legend wraps under the title on narrow cards instead of overflowing */
   gap: 1.5rem;
   font-size: 0.875rem;
 }
@@ -573,6 +574,7 @@ export default {
   flex-direction: column;
   align-items: center;
   flex: 1;
+  min-width: 0; /* see .chart-area: lets 12 months shrink to fit a phone screen */
   height: 100%;
 }
 
@@ -631,6 +633,9 @@ export default {
 
 .chart-area {
   flex: 1;
+  /* Flex items default to min-width: auto (their content width), which stopped the bars
+     from shrinking and pushed the chart off-screen on phones */
+  min-width: 0;
   display: flex;
   align-items: flex-end;
   justify-content: space-around;
@@ -642,6 +647,7 @@ export default {
   flex-direction: column;
   align-items: center;
   flex: 1;
+  min-width: 0; /* see .chart-area */
   height: 100%;
 }
 
@@ -694,7 +700,9 @@ export default {
 
 .two-column-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  /* min(..., 100%) caps the track minimum at the container width, so on phones the cards
+     stack in one column instead of forcing horizontal page scroll */
+  grid-template-columns: repeat(auto-fit, minmax(min(450px, 100%), 1fr));
   gap: 1.75rem;
 }
 

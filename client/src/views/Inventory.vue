@@ -238,27 +238,16 @@ export default {
   font-size: 0.875rem;
 }
 
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.card-title {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #0f172a;
-  margin: 0;
-}
+/* No local .card-header/.card-title overrides: the shared ones in App.vue apply. The old local
+   padding (1.25rem 1.5rem) stacked on the card's own padding and indented this header further
+   than on every other card. */
 
 .search-box {
   position: relative;
   display: flex;
   align-items: center;
-  min-width: 300px;
+  /* min() caps the 300px minimum at the card width so it wraps below the title on phones */
+  min-width: min(300px, 100%);
 }
 
 .search-icon {

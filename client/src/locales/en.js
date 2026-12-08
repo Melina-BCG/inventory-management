@@ -6,6 +6,8 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
+    reports: 'Reports',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -111,6 +113,7 @@ export default {
     avgOrderValue: 'Avg Order Value',
     onTimeDelivery: 'On-Time Delivery',
     itemsCount: '{count} items',
+    itemsCountOne: '{count} item',
     quantity: 'Qty',
     table: {
       orderNumber: 'Order Number',
@@ -126,6 +129,55 @@ export default {
       status: 'Status',
       expectedDelivery: 'Expected Delivery',
       actualDelivery: 'Actual Delivery'
+    },
+    submittedOrders: {
+      title: 'Submitted Orders',
+      description: 'Restocking orders placed from the Restocking tab',
+      empty: 'No restocking orders submitted yet.',
+      orderNumber: 'Order Number',
+      items: 'Items',
+      totalCost: 'Total Cost',
+      submittedDate: 'Submitted',
+      leadTime: 'Lead Time',
+      expectedDelivery: 'Expected Delivery',
+      status: 'Status',
+      days: '{count} days',
+      daysOne: '{count} day',
+      submitted: 'Submitted'
+    }
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Set a budget and get restocking recommendations from the demand forecast',
+    budget: 'Available Budget',
+    budgetHint: 'Items are recommended by priority: rising demand first, then largest forecast growth.',
+    recommendedItems: 'Recommended Items',
+    selectedTotal: 'Order Total',
+    remaining: 'Budget Remaining',
+    longestLeadTime: 'Delivery Lead Time',
+    itemsSelected: '{count} items selected',
+    itemsSelectedOne: '{count} item selected',
+    overBudget: 'Over budget',
+    notInBudget: 'Exceeds remaining budget',
+    placeOrder: 'Place Order',
+    placing: 'Placing order...',
+    orderPlaced: 'Order {number} placed. Expected delivery in {days} days.',
+    viewOrders: 'View in Orders',
+    orderFailed: 'Failed to place order',
+    noItems: 'No items fit the current budget.',
+    days: '{count} days',
+    daysOne: '{count} day',
+    table: {
+      include: 'Include',
+      sku: 'SKU',
+      item: 'Item',
+      trend: 'Trend',
+      quantity: 'Quantity',
+      unitCost: 'Unit Cost',
+      lineTotal: 'Line Total',
+      leadTime: 'Lead Time'
     }
   },
 
@@ -138,6 +190,7 @@ export default {
     netProfit: 'Net Profit',
     avgOrderValue: 'Avg Order Value',
     fromOrders: 'From {count} orders',
+    fromOrdersOne: 'From {count} order',
     costBreakdown: 'Procurement + Operational + Labor + Overhead',
     margin: 'margin',
     perOrderRevenue: 'Per order revenue',
@@ -175,6 +228,7 @@ export default {
     stableDemand: 'Stable Demand',
     decreasingDemand: 'Decreasing Demand',
     itemsCount: '{count} items',
+    itemsCountOne: '{count} item',
     more: 'more...',
     demandForecasts: 'Demand Forecasts',
     table: {

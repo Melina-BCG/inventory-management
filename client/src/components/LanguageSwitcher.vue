@@ -180,4 +180,21 @@ const selectLanguage = (locale) => {
   color: #2563eb;
   flex-shrink: 0;
 }
+
+/* Phones: the topbar row is ~280px wide and cannot hold both full buttons. Show the globe only;
+   the label is visually hidden (not removed) so the button keeps its accessible name. */
+@media (max-width: 639px) {
+  .language-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .language-button .chevron {
+    display: none;
+  }
+}
 </style>
