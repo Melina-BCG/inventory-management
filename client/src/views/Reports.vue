@@ -381,6 +381,9 @@ export default {
   flex-direction: column;
   align-items: center;
   flex: 1;
+  /* Flex items default to min-width: auto (their label width); 12 bars then needed ~650px
+     and forced horizontal page scroll on phones */
+  min-width: 0;
   max-width: 80px;
 }
 

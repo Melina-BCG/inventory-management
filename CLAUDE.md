@@ -54,6 +54,9 @@ npm install && npm run dev
 - `GET /api/dashboard/summary` - All filters
 - `GET /api/demand`, `/api/backlog` - No filters
 - `GET /api/spending/*` - Summary, monthly, categories, transactions
+- `GET /api/restocking-orders` - Submitted restocking orders, newest first (in-memory, reset on restart)
+- `POST /api/restocking-orders` - Body `{budget, items: [{sku, quantity}]}`; server prices from `demand_forecasts.json` and rejects over-budget orders (400)
+- `GET/POST /api/tasks`, `PATCH/DELETE /api/tasks/{id}` - Profile menu tasks (in-memory, reset on restart). Fields use camelCase `dueDate` to match the client; ids are strings (`TASK-0001`) so they never collide with the numeric sample tasks in `useAuth.js`
 
 ## Common Issues
 1. Use unique keys in v-for (not `index`) - use `sku`, `month`, etc.
@@ -61,6 +64,9 @@ npm install && npm run dev
 3. Update Pydantic models when changing JSON data structure
 4. Inventory filters don't support month (no time dimension)
 5. Revenue goals: $800K/month single, $9.6M YTD all months
+
+## Code Conventions
+- Always document non-obvious logic changes with comments (explain the why, not the what)
 
 ## File Locations
 - Views: `client/src/views/*.vue`
