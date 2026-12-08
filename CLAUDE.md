@@ -43,7 +43,7 @@ npm install && npm run dev
 
 # Tests (also run on every PR via .github/workflows/tests.yml)
 cd tests && uv run --project ../server pytest   # backend
-node --test tests/frontend/                      # frontend, from repo root; no npm install needed
+node --test tests/frontend/*.test.mjs            # frontend, from repo root; no npm install needed
 ```
 
 ## Key Patterns

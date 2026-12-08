@@ -9,7 +9,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test ../tests/frontend/"
+    "test": "node --test ../tests/frontend/*.test.mjs"
   },
   "dependencies": {
     "vue": "^3.4.21",

@@ -49,8 +49,10 @@ uv run --project ../server pytest --cov=../server --cov-report=html
 ### Frontend
 From the repository root:
 ```bash
-node --test tests/frontend/
+node --test tests/frontend/*.test.mjs
 ```
+
+List the files with the glob rather than passing the folder: Node 22 doesn't search a folder given as an argument.
 
 Or from `client/`:
 ```bash

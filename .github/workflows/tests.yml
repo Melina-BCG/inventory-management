@@ -39,5 +39,7 @@ jobs:
 
       # The checks import only the locale files and utils/currency.js, which have no
       # dependencies, so no npm install is needed.
+      # The file list comes from the shell glob: Node 22 treats a bare directory argument as a single
+      # module to load (MODULE_NOT_FOUND) rather than a folder to search, unlike newer Node versions.
       - name: Run tests
-        run: node --test tests/frontend/
+        run: node --test tests/frontend/*.test.mjs
